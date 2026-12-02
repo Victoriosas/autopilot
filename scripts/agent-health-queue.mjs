@@ -49,4 +49,4 @@ async function main(){
   process.exitCode=1;
  }
 }
-if(process.argv[1]&&import.meta.url===new URL(`file://${process.argv[1]}`).href)await main();
+if(import.meta.main)await main();
