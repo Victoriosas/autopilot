@@ -1,3 +1,10 @@
+# F1 · auditoría de disponibilidad y monitores · 02/12/2026
+
+Base de GitHub main `82b6fb24e76d81e5026c94af2630358d00f2ebe9`. Chrome aislado observó HTTP 402 y «Deployment Paused» en `/consultanos`. GitHub Actions informó un bloqueo de facturación antes de iniciar los jobs de [salud pública](https://github.com/Victoriosas/autopilot/actions/runs/46800863285), [infraestructura](https://github.com/Victoriosas/autopilot/actions/runs/46799616237) y [CI de la PR 278](https://github.com/Victoriosas/autopilot/actions/runs/46103890371). La recuperación depende del acceso administrativo a los servicios correspondientes; repetir los jobs antes de resolver el bloqueo no valida F1.
+
+Candidata local: tres ejecutables operativos usaban una URL de archivo construida a mano para reconocer su invocación. En rutas con delimitadores URL podían terminar con código 0 sin ejecutar el comando. Se usa el indicador nativo de Node 24 y se incorpora la regresión sintética de CLI al conjunto normal de pruebas. Tras restaurar los servicios, verificar primero `/consultanos` y retomar `validate` y `postgres` sobre el SHA exacto de la candidata.
+
+
 # Seguridad · autenticación de la demo de catálogo · 21/11/2026
 
 Corrección acotada de F0/N2 para el laboratorio de catálogo, sin cambiar la fase ni la orden vigente. La demo iniciaba un superusuario PostgreSQL con `trust`, accesible a otras cuentas locales por TCP. Se sustituye por SCRAM con contraseña aleatoria de 256 bits por ejecución, archivos temporales exclusivos con modo 0600 y `PGPASSFILE` limitado a clientes; sin contraseña en URL, argumentos ni recibos. Los archivos de credenciales se eliminan incluso si falla la inicialización, un cliente o la parada.
